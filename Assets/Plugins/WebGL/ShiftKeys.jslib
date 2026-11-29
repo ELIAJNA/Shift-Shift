@@ -11,12 +11,24 @@ mergeInto(LibraryManager.library, {
     if (Module.shiftKeys) return;
     var s = Module.shiftKeys = { left: false, right: false, leftHit: false, rightHit: false, leftAgain: false, rightAgain: false,
       leftRepress: false, rightRepress: false, leftLast: 0, rightLast: 0 };
+    // Which Shift: 1 left, 2 right, 0 not a Shift. Day 33 (player): a budget keyboard sent its right Shift with an
+    // empty code and location 0 (its left Shift was a normal "ShiftLeft", location 1), so the right Shift never
+    // reached the game. A Shift that does not say which one it is counts as the right one. Normal keyboards always
+    // say, so nothing changes for them.
+    function side(e) {
+      if (e.code === 'ShiftLeft') return 1;
+      if (e.code === 'ShiftRight') return 2;
+      if (e.key !== 'Shift' && e.keyCode !== 16) return 0;
+      if (e.location === 1) return 1;
+      return 2;
+    }
     window.addEventListener('keydown', function (e) {
       // "repeat" cannot be trusted on its own: with one Shift held, Windows flags the FIRST press of the other
       // Shift as a repeat too (day 17: every both-press lost its second key). It only means auto-repeat when
       // this very key is already marked down.
-      var isLeft = e.code === 'ShiftLeft', isRight = e.code === 'ShiftRight';
-      if (!isLeft && !isRight) return;
+      var which = side(e);
+      if (which === 0) return;
+      var isLeft = which === 1;
       var marked = isLeft ? s.left : s.right;
       var otherMarked = isLeft ? s.right : s.left;
       var now = performance.now();
@@ -34,8 +46,9 @@ mergeInto(LibraryManager.library, {
       else { if (marked) s.rightAgain = true; s.right = true; s.rightHit = true; }
     }, true);
     window.addEventListener('keyup', function (e) {
-      if (e.code === 'ShiftLeft') s.left = false;
-      else if (e.code === 'ShiftRight') s.right = false;
+      var which = side(e);
+      if (which === 1) s.left = false;
+      else if (which === 2) s.right = false;
       if (e.key === 'Shift' && !e.shiftKey) { s.left = false; s.right = false; }
     }, true);
     window.addEventListener('blur', function () { s.left = false; s.right = false; });

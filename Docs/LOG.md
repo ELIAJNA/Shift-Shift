@@ -1460,3 +1460,17 @@ branch onto the signed main (PC), rate 20+ entries from 2 Dec, critical fixes on
 ELIA posted the entry in the Game Off 2026 community:
 https://itch.io/jam/game-off-2026/topic/7504804/shiftshift-my-entry-for-gameoff2026-itchio
 Still to do: rebase the mobile branch onto the signed main (PC); from 2 Dec rate 20+ entries, critical fixes only.
+
+## 2026-11-29 — D33: right Shift on keyboards that do not say which Shift
+
+Player report (jam page): right Shift did nothing in the game, though it typed capitals. Their key test in Chrome:
+right Shift arrives with key "Shift", keyCode 16, code "" and location 0; left Shift is a normal "ShiftLeft",
+location 1. ShiftKeys.jslib only knew "ShiftLeft" / "ShiftRight", so their right Shift never reached the game. An
+input buffer would not help (the press was never seen).
+Fix (ShiftKeys.jslib only): a Shift whose code is neither ShiftLeft nor ShiftRight counts as left if the browser says
+location 1, otherwise as right; same on key-up. Normal keyboards always report the side, so they are unaffected.
+Depends on it: ShiftKeys.cs, then ShiftInput (gameplay, MainMenu, GameFlow pause/results menus) and
+LatencyCalibration in Web builds. Windows build unchanged (Input System).
+Tested: the jslib run in Node with simulated events (the player's exact left and right events, both held, release with
+the other held, a normal keyboard, other keys ignored): 9 of 9 as expected. Not run: a WebGL build, a real browser, the
+player's keyboard. Needs a new WebGL build and upload before the deadline (1 Dec 13:37 PST).
