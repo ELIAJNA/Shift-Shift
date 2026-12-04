@@ -1474,3 +1474,10 @@ LatencyCalibration in Web builds. Windows build unchanged (Input System).
 Tested: the jslib run in Node with simulated events (the player's exact left and right events, both held, release with
 the other held, a normal keyboard, other keys ignored): 9 of 9 as expected. Not run: a WebGL build, a real browser, the
 player's keyboard. Needs a new WebGL build and upload before the deadline (1 Dec 13:37 PST).
+
+## 2026-12-04 — D34: player feedback in the post-jam list
+
+Jam comments collected as post-jam ideas in Docs/SCOPE.md (nothing built; the build stays as submitted): a "get ready"
+pose on key-down, a visual beat cue, in-level move prompts, speed gates that look solid, a visible charge cancel, and
+the tap/hold threshold. Also noted earlier: the right Shift fix (D33) is live as v1.0.1-jam; GitHub's Contributors box
+still shows "claude" from before the 24 Nov rewrite (cache; no commit has that author, committer or co-author line).

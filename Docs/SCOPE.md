@@ -45,3 +45,15 @@ Rule: any task more than two days late gets cut in this order rather than caught
   mobile builds"). Notes: input maps cleanly (each button = one Shift key, the classifier is unchanged); needs touch
   input, a landscape lock, UI sized for phones, a performance pass for phone GPUs, and timing calibration (touch
   screens add 30-80 ms). Browser on phones first, app stores later.
+- Player feedback from the jam (Dec 2026), ideas only, nothing built:
+  - "Get ready" pose on key-down: the runner starts to dip or lean the moment a Shift goes down, then commits to the
+    slide or sprint once the hold is recognised, or springs back on a tap. Visual only; rules and timing unchanged.
+    (Holds now show about 250 ms after the press, the tap/hold threshold.)
+  - Visual beat cue: a marker on the road or a pulse on each obstacle at its beat, so PERFECT (pressing as the runner
+    reaches the obstacle) does not look like running into it. A tap's move also shows on key-up, after the press
+    that is judged.
+  - In-level move prompts: a one-time popup right before a new move first appears in a level.
+  - Speed gates that read as "sprint through": a semi-solid or shimmering door instead of an open cyan frame.
+  - Charge cancel made visible: a 5th press cancels a charge (by design, day 20); show it, e.g. the flames go out.
+  - Tap/hold line: two players found slow, light presses crossing the 250 ms threshold (a jump became a phase). Look
+    at a more forgiving threshold or an option, after testing with players (GestureSettings asset).
