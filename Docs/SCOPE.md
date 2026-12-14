@@ -55,5 +55,8 @@ Rule: any task more than two days late gets cut in this order rather than caught
   - In-level move prompts: a one-time popup right before a new move first appears in a level.
   - Speed gates that read as "sprint through": a semi-solid or shimmering door instead of an open cyan frame.
   - Charge cancel made visible: a 5th press cancels a charge (by design, day 20); show it, e.g. the flames go out.
+  - Bug (GitHub issue #1, reported by a player): a slide, sprint or phase held through pause and resume never ends.
+    Fix: release held keys before the reset on resume (GameFlow.SetPaused -> ShiftInput -> GestureClassifier.ReleaseAll).
+    Credit the reporter.
   - Tap/hold line: two players found slow, light presses crossing the 250 ms threshold (a jump became a phase). Look
     at a more forgiving threshold or an option, after testing with players (GestureSettings asset).

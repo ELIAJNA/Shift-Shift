@@ -1481,3 +1481,15 @@ Jam comments collected as post-jam ideas in Docs/SCOPE.md (nothing built; the bu
 pose on key-down, a visual beat cue, in-level move prompts, speed gates that look solid, a visible charge cancel, and
 the tap/hold threshold. Also noted earlier: the right Shift fix (D33) is live as v1.0.1-jam; GitHub's Contributors box
 still shows "claude" from before the 24 Nov rewrite (cache; no commit has that author, committer or co-author line).
+
+## 2026-12-14 — D35: README notes the 5th press; slide-through-pause bug noted
+
+A player asked for the charge rule in the controls (a 5th press cancels the charge, by design since day 20; two
+players mentioned it). README controls row updated; ELIA adds the same line to the itch.io description. Text only,
+no build change.
+Same player reported a bug (GitHub issue #1): hold Shift into a slide, Esc to pause, Esc to resume, let go: the
+slide never ends. Confirmed in the code: GameFlow.SetPaused(false) calls ShiftInput.ResetState(), which resets the
+classifier without ending an open hold, so the runner never gets HoldEnded (same for sprint and phase). Fix for the
+post-jam update (not built, the jam build stays as submitted during voting): release held keys
+(GestureClassifier.ReleaseAll at the song time) before the reset; the game is still paused then, so the runner ends
+the hold and ignores any other tap. Credit the reporter in the update notes.

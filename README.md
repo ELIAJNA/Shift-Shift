@@ -14,7 +14,7 @@ Play it free in your browser: **[jna24.itch.io/shift-shift](https://jna24.itch.i
 | Hold Right Shift | Sprint through speed gates |
 | Tap both | Jump |
 | Hold both | Phase shift into the ghost layer |
-| Alternate L, R, L, R quickly | Charge through the red brick walls |
+| Alternate L, R, L, R quickly (exactly 4 presses; a 5th cancels the charge) | Charge through the red brick walls |
 
 **Windows players:** pressing Shift five times can open the Sticky Keys dialog. Turn it off in
 Settings > Accessibility > Keyboard > Sticky keys (or say "No" to the shortcut prompt).
